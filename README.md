@@ -26,7 +26,7 @@ Projeyi yerel bilgisayarınıza klonlayın ve gerekli kütüphaneleri yükleyin:
 
 Bash
 # Depoyu klonla / Clone the repository
-git clone https://github.com/CoderHrsts6234/Liora-AI-Showcase.git
+git clone https://github.com/CoderHrsts6234/Liora-AI.git
 
 # Dizin içine gir / Navigate to directory
 cd Liora
