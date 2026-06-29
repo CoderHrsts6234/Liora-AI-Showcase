@@ -36,7 +36,7 @@ pip install -r requirements.txt
 
 
 🖥️ Kullanım
-Liora, terminal üzerinden çalışacak şekilde tasarlanmıştır. Başlatmak için ana dosyayı çalıştırmanız yeterlidir:
+Liora, terminal üzerinden çalışacak şekilde tasarlanmıştır. Başlatmak için "app" çalıştırmanız yeterlidir:
 
 Python
 from main import Liora
@@ -51,26 +51,21 @@ liora = Liora()
 
 # Ana döngü / Main loop
 while True:
-    text = input("Siz: ")
-    
-    # Çıkış kontrolü / Exit check
-    if text.lower() in ["çıkış", "exit"]:
-        break
+
+        text = input("Siz: ")
         
-    # Boş mesaj kontrolü / Empty message check
-    if not text.strip():
-        continue
+        if text.lower() in ["tekrar görüşmek üzere", "sonra sana yazarım", "ben çıktım", "sonra görüşürüz"]:
+            print("Liora: Tamamdır, sonra görüşürüz!")
+            break
+        if not text.strip():
+            continue
+        result = liora.think(text) 
         
-    # Liora yanıt üretimi / Liora generates response
-    result = liora.think(text)
-    
-    # Format kontrolü / Format check
-    if isinstance(result, tuple) and len(result) == 2:
-        response_text, current_emotion = result
-    else:
-        response_text = str(result)
-        
-    print(f"\nLiora: {response_text}\n")
+        if isinstance(result, tuple) and len(result) == 2:
+            response_text, current_emotion = result
+        else:
+            response_text = str(result)
+
 
 
 🏗️ Mimari ve Bağımlılıklar
